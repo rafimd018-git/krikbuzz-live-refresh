@@ -1,4 +1,9 @@
 # Krikbuzz Live
+🚀 **Live Website:** [https://krikbuzz-live-refresh.onrender.com](https://krikbuzz-live-refresh.onrender.com)
+
+A web-based live cricket match centre featuring ball-by-ball scores, scorecards, predictions, leaderboards, fan chat, and match insights for a simulated India vs Australia T20.
+
+
 
 Krikbuzz Live is a live cricket match centre with a charcoal and emerald interface, gold highlights, and a responsive dashboard. The home headline is **“Cricket never sleeps”** and the supporting line is **“Every ball. Every moment. Every insight-- all in one place.”**
 
@@ -62,7 +67,7 @@ Log out and back in after changing the role so the new JWT contains the admin ro
 
 Create a new Web Service from this repository. Use the repository root as the service root, `npm install` as the build command, and `node server/server.js` as the start command. Set `DATABASE_URL` and `JWT_SECRET` in Render Environment settings; add the optional service keys there if used. Run only one instance with the simulator enabled. Set `RUN_SIMULATOR=false` on any extra instances.
 
-After deployment, add the generated Render URL here: **Deployment URL: not yet recorded**.
+The live service is available at the URL listed at the top of this README.
 
 ## API overview
 
