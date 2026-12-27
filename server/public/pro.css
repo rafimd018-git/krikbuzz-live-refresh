@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
+body{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h2{font-size:16px;font-weight:600}button{box-shadow:none;font-weight:600}button:active{transform:none}button:hover{filter:brightness(1.15)}
+section,.mini div{box-shadow:none;animation:none}
+#title h2{font-size:34px}#score,#side>b,#title h2,.side strong,.stats strong,.mini strong{font-family:'Barlow Condensed',sans-serif}
+.match{background:#141f45;box-shadow:none}#score{text-shadow:none;font-size:72px}.side div{font-size:15px;font-weight:700}
+.side.on:first-of-type strong{color:#7db2ff}
+#side button{display:flex;align-items:center;gap:10px;font-weight:500}#side button:hover{background:#ffffff10}#side nav button[aria-pressed=true]:hover{background:var(--blue)}
+#side>b{display:flex;align-items:center;gap:8px}svg.ic{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.player .extra{display:block;font-size:12px;color:var(--mute)}
+#chase{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#chase .row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;color:var(--mute);font-size:12px}#chase strong{display:block;font:700 26px 'Barlow Condensed',sans-serif;color:var(--ink)}
+progress{width:100%;height:8px;margin-top:10px;accent-color:var(--gold)}
+#compare svg{width:100%;height:auto}#compare text{fill:var(--mute);font-size:11px}
+.note{color:var(--mute);font-size:13px}
+@media(max-width:900px){#side button{white-space:nowrap}#search{order:5;flex:1 1 100%;max-width:none}#crumb{font-size:14px}#title h2{font-size:28px}}
+@media(max-width:600px){.match{grid-template-columns:1fr 1.2fr 1fr;gap:4px}#score{font-size:42px}.side div{font-size:12px}.side strong{font-size:15px}.badge{width:40px;height:40px}.badge svg{width:40px;height:40px}
+#chase .row{grid-template-columns:repeat(3,1fr)}#card{overflow-x:auto}#card table{font-size:12px}#card th,#card td{padding:6px 2px}.picks{flex-direction:column}#login{right:4vw}}
+
+/* Obsidian and emerald theme. Layout and behavior remain in the shared app code. */
+:root{
+  color-scheme:dark;
+  --bg:#0d100f;
+  --card:#171c19;
+  --ink:#f0f5f1;
+  --mute:#9aa99f;
+  --line:#2a3730;
+  --blue:#32c77e;
+  --gold:#e8bd69;
+  --red:#f16f78;
+  --green:#42d392;
+}
+body{
+  background:radial-gradient(ellipse at 78% -10%,#1b392a 0,transparent 35%),
+    radial-gradient(ellipse at 4% 28%,#1a251e 0,transparent 32%),
+    linear-gradient(155deg,#0e1110 0%,#111513 54%,#0d100f 100%);
+  color:var(--ink);
+}
+#side{
+  background:linear-gradient(180deg,#111713 0%,#18231c 58%,#101512 100%);
+  border-right-color:#2a3b30;
+  box-shadow:8px 0 30px #0006;
+}
+#side>b i{color:#e8bd69}
+#side h3{color:#819489}
+#side button{color:#a8b8ad}
+#side button:hover{background:#c9f4d80e;color:#fff}
+#side nav button[aria-pressed=true]{background:linear-gradient(115deg,#3bd488,#65e09a);color:#102319;box-shadow:0 7px 24px #37cf8038}
+#side nav button[aria-pressed=true]:hover{background:linear-gradient(115deg,#56e39a,#83eeb0)}
+.top{border-bottom-color:#29362e}
+#crumb span{color:#7e8f84}
+#status{color:#55d99a}
+#bell[aria-pressed=true]{background:#e8bd69;color:#1b1b14}
+#login{background:#171c19;border-color:#304037;box-shadow:0 24px 70px #000a}
+#title h2{color:#f4f7f4;text-shadow:0 4px 30px #32c77e16}
+#title i{color:#e8bd69}
+#title p{color:#a2b0a6}
+.match{
+  background:radial-gradient(ellipse at 50% -20%,#244532 0%,transparent 58%),
+    linear-gradient(120deg,#1a251e 0%,#141a16 52%,#1c241e 100%);
+  border-color:#34473a;
+  box-shadow:0 18px 42px #0005,inset 0 1px #ffffff12;
+}
+.tag em{background:#c84d5d;color:#fff;box-shadow:0 4px 14px #c84d5d38}
+.badge{background:radial-gradient(circle at 30% 25%,#67dfa4,#218451);box-shadow:0 8px 18px #32c77e2c}
+.badge.gold{background:radial-gradient(circle at 30% 25%,#f5d58c,#bc8534);box-shadow:0 8px 18px #e8bd6926}
+.side.on:first-of-type strong{color:#63dfa0}
+#score{color:#f1ce83;text-shadow:0 3px 24px #e8bd6930}
+.stats{border-top-color:#3b4b40;color:#a2b0a6}
+.stats strong,.mini strong{color:#f1f5f2}
+.mini div{background:linear-gradient(145deg,#1b231e,#151a17);border-color:#2c3a31;box-shadow:0 8px 22px #0003}
+section{background:linear-gradient(145deg,#1a211c,#151a17);border-color:#2b3930;box-shadow:0 12px 28px #0003}
+#chart i{background:linear-gradient(180deg,#6ae3a2,#28aa68);box-shadow:0 0 14px #32c77e22}
+input,select{background:#101512;border-color:#304037;color:#f0f5f1}
+input::placeholder{color:#829188}
+button{background:linear-gradient(130deg,#49d78e,#23ad6e);color:#0e2117;box-shadow:0 4px 0 #17794a;font-weight:700}
+button:hover{filter:brightness(1.09);box-shadow:0 7px 20px #32c77e35}
+button:active{filter:brightness(.96)}
+#side button{box-shadow:none}
+#side nav button[aria-pressed=true]{box-shadow:0 7px 24px #37cf8038}
+:focus-visible{outline-color:#e8bd69}
+#msg{background:#173c2a;color:#ecfff2;border:1px solid #347a4c;box-shadow:0 10px 30px #0006}
+#feed li{border-bottom-color:#29362e}
+#feed li[data-r]::before{background:#202b23;color:#c7f2d5;border:1px solid #35473a}
+#feed li.big::before{background:#e8bd69;color:#241a0c;border-color:#f3d78e}
+#feed li.w::before{background:#c74759;color:#fff;border-color:#ee7480}
+#board li:first-child{color:#e8bd69}
+#result{color:#f1ce83;background:linear-gradient(110deg,#1c231d,#27241a);border-color:#4b4230}
+#chase{background:linear-gradient(145deg,#1b251e,#151a17);border-color:#304037}
+#chase strong{color:#f1f5f2}
+progress{accent-color:#e8bd69}
+#compare text{fill:#a4b1a7}
+table th{color:#9aa99f}
+table th,table td{border-bottom-color:#2b3930}
+#card tr.batting{background:#32c77e16}
+#card tr.batting td:first-child{border-left-color:#e8bd69}
+.player{background:linear-gradient(140deg,#171f19,#121814);border:1px solid #2b3b30}
+.player .extra{color:#a0aea4}
+.note{color:#a0aea4}
+@media(max-width:900px){
+  #side{background:linear-gradient(90deg,#111713,#1c2c21);box-shadow:0 8px 24px #0006}
+  #side button{color:#c6d1c9}
+  #side nav button[aria-pressed=true]{background:linear-gradient(115deg,#3bd488,#65e09a);color:#102319}
+}
