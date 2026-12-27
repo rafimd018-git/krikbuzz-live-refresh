@@ -78,14 +78,14 @@
     const line = (d, color) => `<polyline fill="none" stroke="${color}" stroke-width="3" points="${x(0)},${y(0)} ${d.map((o) => `${x(o.n)},${y(o.sum)}`).join(' ')}"/>`
       + d.filter((o) => o.wickets).map((o) => `<circle cx="${x(o.n)}" cy="${y(o.sum)}" r="4" fill="#ff4d5e"/>`).join('');
     const summary = TEAMS.map((t, i) => `${t} ${data[i][data[i].length - 1].sum} after ${data[i].length} overs`).join(', ');
-    chart.innerHTML = `<p class="note"><b style="color:#5b9bff">■ India</b> &nbsp; <b style="color:#d5d9e6">■ New Zealand</b> &nbsp; Red dot: wicket in that over</p>
+    chart.innerHTML = `<p class="note"><b style="color:#5b9bff">■ India</b> &nbsp; <b style="color:#e8bd69">■ Australia</b> &nbsp; Red dot: wicket in that over</p>
       <svg viewBox="0 0 600 212" role="img" aria-label="Cumulative runs. ${summary}">
       ${[0, 0.5, 1].map((f) => `<path d="M34 ${y(top * f)}H590" stroke="#ffffff22"/><text x="0" y="${y(top * f) + 4}">${Math.round(top * f)}</text>`).join('')}
       ${[0, 5, 10, 15, 20].map((n) => `<text x="${x(n) - 5}" y="208">${n}</text>`).join('')}
-      ${line(data[0], '#5b9bff')}${line(data[1], '#d5d9e6')}</svg>`;
+      ${line(data[0], '#5b9bff')}${line(data[1], '#e8bd69')}</svg>`;
     const rows = Array.from({ length: Math.max(data[0].length, data[1].length) }, (_, i) =>
       [i + 1, data[0][i]?.runs ?? '-', data[1][i]?.runs ?? '-']);
-    details.replaceChildren(table(['Over', 'India', 'New Zealand'], rows));
+    details.replaceChildren(table(['Over', 'India', 'Australia'], rows));
   }
 
   const before = draw;

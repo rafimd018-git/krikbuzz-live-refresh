@@ -1,26 +1,31 @@
-// India v New Zealand: flags, jerseys, umpire signals. Scores are simulated.
+// India v Australia: flags, jerseys, umpire signals. Scores are simulated.
 TEAMS[0] = 'India';
-TEAMS[1] = 'New Zealand';
+TEAMS[1] = 'Australia';
 
-const star = (x, y) => `<text x="${x}" y="${y}" font-size="11" text-anchor="middle" fill="#c8102e" stroke="#fff" stroke-width=".5">★</text>`;
+const starPoints = (x, y, outer, inner, points = 7) => Array.from({ length: points * 2 }, (_, i) => {
+  const radius = i % 2 ? inner : outer;
+  const angle = -Math.PI / 2 + (i * Math.PI) / points;
+  return `${x + Math.cos(angle) * radius},${y + Math.sin(angle) * radius}`;
+}).join(' ');
 const FLAGS = [
   `<svg viewBox="0 0 52 52" width="52" height="52" role="img" aria-label="Flag of India"><rect width="52" height="17.4" fill="#ff9933"/><rect y="17.3" width="52" height="17.4" fill="#fff"/><rect y="34.6" width="52" height="17.4" fill="#138808"/><circle cx="26" cy="26" r="7" fill="none" stroke="#000080" stroke-width="1.5"/><path d="M26 19v14M19 26h14M21 21l10 10M31 21L21 31" stroke="#000080"/></svg>`,
-  `<svg viewBox="0 0 52 52" width="52" height="52" role="img" aria-label="Flag of New Zealand"><rect width="52" height="52" fill="#012169"/><path d="M0 0l26 20M26 0L0 20" stroke="#fff" stroke-width="4"/><path d="M13 0v20M0 10h26" stroke="#fff" stroke-width="6"/><path d="M13 0v20M0 10h26" stroke="#c8102e" stroke-width="3"/>${star(39, 14)}${star(31, 28)}${star(46, 27)}${star(39, 45)}</svg>`,
+  `<svg viewBox="0 0 52 52" width="52" height="52" role="img" aria-label="Flag of Australia"><rect width="52" height="52" fill="#012169"/><path d="M0 0L23 17M23 0L0 17" stroke="#fff" stroke-width="4"/><path d="M11.5 0V17M0 8.5H23" stroke="#fff" stroke-width="6"/><path d="M11.5 0V17M0 8.5H23" stroke="#c8102e" stroke-width="2.5"/><path d="M0 0L23 17M23 0L0 17" stroke="#c8102e" stroke-width="1.5"/><polygon points="${starPoints(12, 36, 8, 3.5)}" fill="#fff"/>${[[39, 13], [31, 23], [45, 25], [36, 35]].map(([x, y]) => `<polygon points="${starPoints(x, y, 4.5, 2, 7)}" fill="#fff"/>`).join('')}<polygon points="${starPoints(45, 43, 3.5, 1.6, 5)}" fill="#fff"/></svg>`,
 ];
 document.querySelectorAll('.match .side').forEach((side, i) => {
   side.querySelector('.badge').innerHTML = FLAGS[i];
   side.querySelector('.badge').style.overflow = 'hidden';
   side.querySelector('div').textContent = TEAMS[i];
 });
-document.querySelector('.tag span').textContent = '🏆 IND v NZ · T20 · SIMULATED MATCH';
-document.querySelector('[data-box=info] p').textContent = 'India v New Zealand demo. Player names are real; every score is simulated.';
+document.querySelector('.tag span').textContent = '🏆 IND v AUS · T20 · SIMULATED MATCH';
+document.querySelector('[data-box=info] p').textContent = 'India v Australia demo. Player names are real; every score is simulated.';
 
 const paintScore = drawScore;
 drawScore = () => { paintScore(); $('team').textContent = `${TEAMS[(s.innings - 1) % 2]} batting`; };
 
 // Cartoon players (not real likenesses): batter has helmet, pads and bat; bowler has cap and ball
 function figure(team, bowler, name) {
-  const shirt = ['#1769e0', '#111317'][team];
+  const shirt = ['#1769e0', '#f2c522'][team];
+  const shirtText = team === 1 ? '#152b52' : '#fff';
   const n = [...name].reduce((t, c) => t + c.charCodeAt(0), 0);
   const skin = ['#c98b60', '#b9784e', '#e0ac82', '#a86b45'][team ? 2 : [0, 1, 3][n % 3]];
   return `<svg viewBox="0 0 72 84" width="72" height="84" role="img" aria-label="${bowler ? 'Bowler' : 'Batter'}">
@@ -30,7 +35,7 @@ ${n % 2 ? '<path d="M25 28q9 16 18 0q-9 5-18 0z" fill="#2b1a12"/>' : ''}
 <path d="M21 21q1-17 13-17t13 17z" fill="${shirt}" stroke="#fff" stroke-width="1"/>
 ${bowler ? `<path d="M34 20h20" stroke="${shirt}" stroke-width="4"/>` : '<path d="M23 26h22M25 31h18M34 22v11" stroke="#cfd6e4" stroke-width="1.5"/>'}
 <path d="M10 84V54q2-13 18-16l6 6 6-6q16 3 18 16v30z" fill="${shirt}" stroke="#fff" stroke-width="1"/>
-<text x="34" y="62" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${['IND', 'NZ'][team]}</text>
+<text x="34" y="62" font-size="13" font-weight="700" text-anchor="middle" fill="${shirtText}">${['IND', 'AUS'][team]}</text>
 ${bowler ? `<path d="M50 48l14-22" stroke="${skin}" stroke-width="6" stroke-linecap="round"/><circle cx="65" cy="22" r="6" fill="#c92a2a"/>`
     : '<path d="M20 70v14M48 70v14" stroke="#f4f4f4" stroke-width="10"/><path d="M54 80l12-40" stroke="#e8c27a" stroke-width="7" stroke-linecap="round"/>'}</svg>`;
 }

@@ -16,8 +16,8 @@ test('a simulated wicket stores its dismissal and broadcasts the same details', 
   const ball = await simulator.bowlNext();
   assert.equal(ball.is_wicket, true);
   assert.equal(ball.batter, 'Vaibhav Sooryavanshi');
-  assert.equal(ball.bowler, 'Blair Tickner');
-  assert.equal(ball.dismissal, 'c Tim Seifert b Blair Tickner');
+  assert.equal(ball.bowler, 'Adam Zampa');
+  assert.equal(ball.dismissal, 'c Jake Fraser-McGurk b Adam Zampa');
   assert.equal(insert[11], ball.dismissal);
   assert.equal(broadcast.id, 'demo');
   assert.deepEqual(broadcast.ball, ball);
@@ -29,7 +29,7 @@ test('the next delivery brings in the next batter after a wicket', async (t) => 
   const simulator = await createSimulator({ query: async () => ({ rows: [] }) });
   const wicket = await simulator.bowlNext();
   const next = await simulator.bowlNext();
-  assert.equal(wicket.dismissal, 'b Blair Tickner');
+  assert.equal(wicket.dismissal, 'b Adam Zampa');
   assert.equal(next.seq, wicket.seq + 1);
   assert.equal(next.batter, 'Ishan Kishan');
   assert.equal(next.dismissal, null);

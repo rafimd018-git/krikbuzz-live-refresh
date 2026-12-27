@@ -3,8 +3,8 @@ const MATCH_ID = 'demo';
 const TEAMS = [
   ['Vaibhav Sooryavanshi', 'Abhishek Sharma', 'Ishan Kishan', 'Shreyas Iyer', 'Tilak Varma', 'Shivam Dube',
     'Axar Patel', 'Mohammed Siraj', 'Prince Yadav', 'Varun Chakaravarthy', 'Arshdeep Singh'],
-  ['Tim Seifert', 'Finn Allen', 'Daryl Mitchell', 'Glenn Phillips', 'Bevon Jacobs', 'Michael Bracewell',
-    'Mitchell Santner', 'Nathan Smith', 'Adam Milne', 'Jacob Duffy', 'Blair Tickner'],
+  ['Jake Fraser-McGurk', 'Mitchell Marsh', 'Tim David', 'Sam Harper', 'Mitchell Owen', 'Jack Edwards',
+    'Nikhil Chaudhary', 'Joel Davies', 'Xavier Bartlett', 'Nathan Ellis', 'Adam Zampa'],
 ];
 
 const batting = (innings) => TEAMS[(innings - 1) % 2];
@@ -69,7 +69,7 @@ function nextBall(state) {
 async function createSimulator(pool, onBall = () => {}) {
   await pool.query('ALTER TABLE balls ADD COLUMN IF NOT EXISTS dismissal TEXT');
   await pool.query(
-    `INSERT INTO matches (id, team_a, team_b) VALUES ($1, 'India', 'New Zealand')
+    `INSERT INTO matches (id, team_a, team_b) VALUES ($1, 'India', 'Australia')
      ON CONFLICT (id) DO UPDATE SET team_a = EXCLUDED.team_a, team_b = EXCLUDED.team_b`,
     [MATCH_ID]
   );

@@ -3,8 +3,8 @@
   const XI = [
     ['Vaibhav Sooryavanshi', 'Abhishek Sharma', 'Ishan Kishan', 'Shreyas Iyer', 'Tilak Varma', 'Shivam Dube',
       'Axar Patel', 'Mohammed Siraj', 'Prince Yadav', 'Varun Chakaravarthy', 'Arshdeep Singh'],
-    ['Tim Seifert', 'Finn Allen', 'Daryl Mitchell', 'Glenn Phillips', 'Bevon Jacobs', 'Michael Bracewell',
-      'Mitchell Santner', 'Nathan Smith', 'Adam Milne', 'Jacob Duffy', 'Blair Tickner'],
+    ['Jake Fraser-McGurk', 'Mitchell Marsh', 'Tim David', 'Sam Harper', 'Mitchell Owen', 'Jack Edwards',
+      'Nikhil Chaudhary', 'Joel Davies', 'Xavier Bartlett', 'Nathan Ellis', 'Adam Zampa'],
   ];
   let chosen = null; // null follows the batting team
 

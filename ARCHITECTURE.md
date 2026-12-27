@@ -16,7 +16,7 @@ The Express API, WebSocket hub, and simulator run in one Node.js process. Postgr
 
 ## Startup and match lifecycle
 
-Startup creates the required tables if they do not exist and adds the `commentary` and `dismissal` columns to `balls` when needed. The simulator creates or updates the `demo` match record. When enabled, it rebuilds its current innings state from stored deliveries and adds a simulated ball about every two seconds. It advances between innings at a target chase, 20 overs, or 10 wickets. It continues cycling through the India vs New Zealand demo teams.
+Startup creates the required tables if they do not exist and adds the `commentary` and `dismissal` columns to `balls` when needed. The simulator creates or updates the `demo` match record. When enabled, it rebuilds its current innings state from stored deliveries and adds a simulated ball about every two seconds. It advances between innings at a target chase, 20 overs, or 10 wickets. It continues cycling through the India vs Australia demo teams. Australia's simulated XI is Jake Fraser-McGurk, Mitchell Marsh, Tim David, Sam Harper, Mitchell Owen, Jack Edwards, Nikhil Chaudhary, Joel Davies, Xavier Bartlett, Nathan Ellis, and Adam Zampa; it is not an official match lineup.
 
 The database is not pre-populated with accounts or deliveries. On an empty database, the first simulated delivery is stored after the service starts. The UI headline and interface are presentation changes: **“Cricket never sleeps”**, a charcoal background, emerald accents, and gold score highlights. They do not change the API or match rules.
 
